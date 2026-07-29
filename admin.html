@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <title>Stored Responses</title>
+      <style>
+          body { font-family: sans-serif; padding: 20px; background: #f4f4f9; }
+              h2 { color: #333; }
+                  ul { list-style-type: none; padding: 0; }
+                      li { background: white; padding: 12px; margin-bottom: 8px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+                          .time { font-size: 12px; color: #777; }
+                              .btn-clear { background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+                                </style>
+                                </head>
+                                <body>
+
+                                  <h2>User Submissions & Choices</h2>
+                                    <button class="btn-clear" onclick="clearData()">Clear All Data</button>
+                                      <br><br>
+
+                                        <ul id="logList"></ul>
+
+                                          <script>
+                                              function loadData() {
+                                                    const list = document.getElementById('logList');
+                                                          list.innerHTML = "";
+                                                                const history = JSON.parse(localStorage.getItem('user_responses')) || [];
+
+                                                                      if(history.length === 0) {
+                                                                              list.innerHTML = "<li>No responses recorded yet.</li>";
+                                                                                      return;
+                                                                                            }
+
+                                                                                                  history.forEach(item => {
+                                                                                                          const li = document.createElement('li');
+                                                                                                                  if(item.type === 'button_click') {
+                                                                                                                            li.innerHTML = `<strong>Button Clicked:</strong> ${item.value} <br><span class="time">${item.time}</span>`;
+                                                                                                                                    } else {
+                                                                                                                                              li.innerHTML = `<strong>Message:</strong> ${item.value} <br><span class="time">${item.time}</span>`;
+                                                                                                                                                      }
+                                                                                                                                                              list.appendChild(li);
+                                                                                                                                                                    });
+                                                                                                                                                                        }
+
+                                                                                                                                                                            function clearData() {
+                                                                                                                                                                                  localStorage.removeItem('user_responses');
+                                                                                                                                                                                        loadData();
+                                                                                                                                                                                            }
+
+                                                                                                                                                                                                loadData();
+                                                                                                                                                                                                  </script>
+
+                                                                                                                                                                                                  </body>
+                                                                                                                                                                                                  </html>
+                                                                                                                                                                                                  
